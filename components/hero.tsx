@@ -165,12 +165,12 @@ export default function HeroSection() {
               Kami siap mendampingi setiap tahapan penelitian Anda secara profesional, sistematis, dan terarah dengan pengalaman lebih dari satu dekade.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <button className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base">
+              <button 
+                onClick={() => window.dispatchEvent(new Event('open-wa-popup'))}
+                className="bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base"
+              >
                 Mulai Konsultasi Sekarang
                 <ArrowRight size={18} />
-              </button>
-              <button className="border-2 border-primary text-primary px-6 py-3 rounded-lg font-semibold hover:bg-orange-50 transition-colors text-sm sm:text-base">
-                Pelajari Lebih Lanjut
               </button>
             </div>
           </div>

@@ -19,7 +19,15 @@ export default function WhatsAppButton() {
 
   useEffect(() => {
     const timer = setTimeout(() => setVisible(true), 500)
-    return () => clearTimeout(timer)
+    
+    // Listen for custom event to open popup from other components
+    const handleOpenWA = () => setOpen(true)
+    window.addEventListener('open-wa-popup', handleOpenWA)
+    
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('open-wa-popup', handleOpenWA)
+    }
   }, [])
 
   const handleTopicChange = (topic: typeof TOPICS[0]) => {
@@ -30,7 +38,7 @@ export default function WhatsAppButton() {
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault()
     if (!name.trim() || !message.trim()) return
-    const waNumber = '622112345678'
+    const waNumber = '628585932629'
     const fullMessage = `Nama: ${name}\n\nTopik: ${selectedTopic.label}\n\n${message}`
     window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(fullMessage)}`, '_blank')
     setOpen(false)

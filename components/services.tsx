@@ -90,13 +90,7 @@ export default function ServicesSection() {
                   {service.description}
                 </p>
 
-                <button className={`mt-6 font-semibold text-sm flex items-center gap-2 transition-colors ${
-                  service.highlight
-                    ? 'text-white hover:text-gray-100'
-                    : 'text-primary hover:text-orange-700'
-                }`}>
-                  Pelajari Lebih Lanjut →
-                </button>
+
               </div>
             )
           })}

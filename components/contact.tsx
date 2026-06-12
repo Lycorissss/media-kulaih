@@ -22,7 +22,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <p className="font-semibold text-white mb-1">Telepon</p>
-                  <p className="text-white text-opacity-90">+62 (21) 1234-5678</p>
+                  <p className="text-white text-opacity-90">0858-5932-6629</p>
                 </div>
               </div>
 
