@@ -44,7 +44,10 @@ export default function Navbar() {
 
           {/* Desktop CTA Button */}
           <div className="hidden md:block">
-            <button className="bg-primary text-primary-foreground px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-orange-700 transition-colors">
+            <button 
+              onClick={() => window.dispatchEvent(new Event('open-wa-popup'))}
+              className="bg-primary text-primary-foreground px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-orange-700 transition-colors"
+            >
               Konsultasi Gratis
             </button>
           </div>
@@ -72,7 +75,13 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <button className="w-full bg-primary text-primary-foreground px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-orange-700 transition-colors mt-4">
+            <button 
+              onClick={() => {
+                setIsOpen(false);
+                window.dispatchEvent(new Event('open-wa-popup'));
+              }}
+              className="w-full bg-primary text-primary-foreground px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-orange-700 transition-colors mt-4"
+            >
               Konsultasi Gratis
             </button>
           </div>
